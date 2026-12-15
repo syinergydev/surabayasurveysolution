@@ -46,4 +46,13 @@ var body=d.querySelector('.ss-post-body');
 if(body){var hs=[].slice.call(body.querySelectorAll('h2')).slice(1);
   if(hs.length>2){var ol=d.createElement('ol');hs.forEach(function(h,i){if(!h.id)h.id='bagian-'+(i+1);var li=d.createElement('li'),a=d.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);ol.appendChild(li)});
   var t=d.createElement('nav');t.className='ss-toc';t.setAttribute('aria-label','Daftar isi');t.innerHTML='<strong>Daftar isi</strong>';t.appendChild(ol);body.insertBefore(t,body.firstChild)}}
+
+/* reveal on scroll */
+var rv=[].slice.call(d.querySelectorAll('.ss-reveal'));
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('is-in')})}
+/* project filter */
+var fl=d.querySelector('.ss-filter');
+if(fl){var sheets=[].slice.call(d.querySelectorAll('.ss-sheet')),yrs=[].slice.call(d.querySelectorAll('[data-year]')),ct=d.getElementById('ss-count');
+  function apply(f){var n=0;sheets.forEach(function(s){var ok=f==='all'||s.dataset.cat===f;s.hidden=!ok;if(ok)n++});yrs.forEach(function(y){y.hidden=!y.querySelector('.ss-sheet:not([hidden])')});if(ct)ct.textContent=n+' dokumentasi ditampilkan'}
+  fl.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(!b)return;[].forEach.call(fl.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply(b.dataset.f)});apply('all')}
 })();

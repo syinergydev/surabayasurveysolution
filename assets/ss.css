@@ -330,3 +330,34 @@ html.ss-js .ss-reveal.is-in{opacity:1;transform:none}
 .site-footer a{transition:color .2s}
 .site-footer a:hover{color:#ff6b6e}
 .screen-reader-text.ss-skip:focus{z-index:2000}
+
+/* ===== v2 additions ===== */
+.ss-gallery img,.ss-sheet__img img,.ss-rental .th img,.ss-media img.ss-lb-src,.ss-post-body img{cursor:zoom-in}
+.ss-gallery li{overflow:hidden;border-radius:var(--ss-r);background:var(--ss-graphite)}
+.ss-gallery img{height:100%}
+.ss-rental .th{grid-row:span 2;width:64px;height:80px;border:1px solid var(--ss-line);border-radius:2px;overflow:hidden;background:#222}
+.ss-rental .th img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:520px){.ss-rental .th{width:56px;height:70px}}
+.ss-main img.ss-lb-src{border-radius:var(--ss-r)}
+.ss-main .elementor-section,.entry-content>.ss-main{margin:0}
+.elementor .ss-main{width:100%}
+.ss-count{margin:0}
+/* blog / post / quotation: flatten Astra card layout so the page head spans the width */
+body.ss-solid #content>.ss-main:first-child{width:100%}
+body.ss-solid .site-content>.ast-container{max-width:100%;padding:0;display:block}
+body.ss-solid #primary{margin:0;padding:0;width:100%;max-width:100%}
+body.ss-solid.ss-post #primary .ast-article-single,body.ss-solid.ss-post .ast-article-single{background:#fff;padding:0;margin:0;box-shadow:none}
+body.ss-solid.ss-post .ast-separate-container .ast-article-single{padding:0}
+body.ss-solid.ss-post #secondary{display:none}
+body.ss-solid.ss-post .entry-content{padding-block:clamp(32px,5vw,56px)}
+body.ss-solid.ss-post .post-navigation,body.ss-solid.ss-post .comments-area{max-width:800px;margin-inline:auto;padding-inline:var(--ss-gut)}
+body.ss-solid.ss-post .ast-single-post-order,body.ss-solid.ss-post .ast-single-related-posts-container{display:none}
+.ss-post-body .elementor-heading-title,.ss-post-body h2.elementor-heading-title{text-align:left!important}
+.ss-post-body hr,.ss-post-body .elementor-divider{margin:1.4em 0}
+.ss-quote-wrap{max-width:calc(var(--ss-wrap) + 2*var(--ss-gut))}
+.ss-quote-shell{background:var(--ss-fog);padding-block:clamp(28px,4vw,56px)}
+.ss-quote-shell .elementor{max-width:980px;margin-inline:auto;padding-inline:var(--ss-gut)}
+body.ss-solid #page{background:#fff}
+.ss-pagehead .ss-btn--line{color:#fff}
+.ss-media--frame{isolation:isolate}
+.ss-media--portrait img{aspect-ratio:4/5;object-fit:cover;object-position:center 40%;max-height:640px;width:100%}

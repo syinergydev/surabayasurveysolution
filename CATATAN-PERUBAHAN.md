@@ -1,19 +1,33 @@
-# Surabaya Survey Solution — catatan perubahan
+# Surabaya Survey Solution — catatan perubahan (redesain)
 
-Konten, foto, video, form, dan hero asli TIDAK diubah/dihapus. Yang ditambahkan:
+Hero Home (foto, overlay, teks, tombol, ukuran) dikunci: foto area hero identik piksel dengan aslinya (diuji).
+Hanya ditambah: 3 slot foto otomatis (slot 1 = foto asli; slot 2-3 = DSC00899 & IMG_20200418_124326), indikator, panah, tombol jeda, dan menghormati reduced-motion.
+Hero halaman dalam (About, Services, Projects, Contact) tidak diubah.
 
-- assets/ss.css, assets/ss.js (+ font lokal Poppins/IBM Plex, 82 gambar WebP responsif di assets/img, poster video, contour.svg)
-- Hero Home: 3 slot foto otomatis (6 detik). Slot 1 = foto hero asli (piksel identik, diuji). Slot 2-3 = DSC00899 & IMG_20200418_124326. Ada titik indikator, panah, tombol jeda; menghormati reduced-motion.
-- Header lengket saat scroll; header solid di blog, artikel, dan quotation (sebelumnya nyaris tak terlihat).
-- Menu/footer/tautan internal kini menuju halaman kanonis (bukan salinan index.html?p=...). 63 tautan diperbaiki.
-- tel: rusak diperbaiki; lang="id"; og:locale id_ID; canonical absolut; meta description artikel & indeks blog dirapikan; JSON-LD ProfessionalService (alamat, telp, email, koordinat dari situs asli); sitemap.xml.
-- Tombol WhatsApp melayang di semua halaman; lazy-load gambar/iframe; video preload none.
-- Artikel: tipografi baru, daftar isi otomatis, lightbox gambar.
+## Halaman yang disusun ulang
+Home, About, Services, Projects, Contact, Blog (indeks), 6 artikel (tipografi, header, daftar isi, artikel terkait), Quotation (header + pembungkus).
+Konten teks asli dipertahankan; foto/video/embed asli dipertahankan.
 
-## Belum / perlu dicek
-- Form Quotation (admin-ajax WordPress), Jotform, dan Google Maps butuh server/online: tidak bisa diuji di mirror statis.
-- Slide beranda Home hanya ditambah slideshow; konten halaman lain belum disusun ulang total.
-- Foto hero asli hanya 720x548 px (dikunci, tidak diganti).
-- Nomor WA kedua 62895335893497 (CTA About) belum terverifikasi. "7 tahun" vs "2019/2020" tidak konsisten di situs asli.
-- Tarif sewa di flyer 2023 mungkin sudah usang.
-- Halaman author & salinan index.html?p=... tidak diubah.
+## Fitur
+Header menempel saat scroll, header solid di halaman tanpa foto hero, tombol WhatsApp melayang, scroll reveal, filter proyek (jenis survei), lightbox gambar (keyboard: Esc, panah), daftar isi artikel, tabel "title block" proyek, tabel sewa alat, galeri dokumentasi.
+
+## SEO & teknis
+lang=id, canonical absolut, meta description dirapikan, JSON-LD ProfessionalService (data dari situs asli), sitemap.xml, alt text pada gambar, lazy-load, WebP responsif (srcset), font lokal (Poppins, IBM Plex), video preload=none + poster, satu H1 per halaman.
+Tautan menu/footer/blog diarahkan ke halaman kanonis. tel: diperbaiki.
+
+## Angka
+- ±93 gambar relevan berbeda dipakai di seluruh situs (total, bukan per halaman).
+- ±100 butir informasi terstruktur (proyek, paket sewa, tahapan, layanan, statistik, kontak, dst.).
+
+## Pengujian (Chromium, otomatis)
+Tidak ada horizontal overflow di 1440 px dan 390 px (8 halaman). Filter proyek, lightbox, slideshow, autoplay, reduced-motion, menu HP: lulus. 0 tautan internal/aset hilang di 13 halaman.
+Belum diuji: tablet 768/1024 px secara visual, browser selain Chromium, perangkat fisik.
+
+## Perlu dicek manual
+- Form Quotation (admin-ajax WP), Jotform, Google Maps butuh server/online: tidak berfungsi penuh di GitHub Pages dan tidak bisa diuji di sini.
+- Foto hero asli hanya 720x548 px (terkunci, tidak diganti).
+- Nomor WA kedua 62895335893497 (CTA About lama) belum terverifikasi; tidak ditampilkan di desain baru.
+- Statistik "50+ proyek, 35+ kota, 7 tahun" berasal dari situs asli; belum terverifikasi. Teks tahun berdiri diseragamkan ke "Februari 2020" (About).
+- Tarif sewa dari flyer 2023: dicantumkan dengan catatan konfirmasi.
+- Judul artikel "Bojojegoro" diperbaiki menjadi "Bojonegoro" pada tampilan (URL tidak diubah).
+- File index.html?p=... dan folder wp-json adalah sisa WordPress lama, tidak ditautkan lagi.
