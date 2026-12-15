@@ -49,7 +49,7 @@ if(body){var hs=[].slice.call(body.querySelectorAll('h2')).slice(1);
 
 /* reveal on scroll */
 var rv=[].slice.call(d.querySelectorAll('.ss-reveal'));
-if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('is-in')})}
+if('IntersectionObserver' in window&&!reduce){root.classList.add('ss-rv');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});rv.forEach(function(el){io.observe(el)});setTimeout(function(){rv.forEach(function(el){el.classList.add('is-in')})},8000)}else{rv.forEach(function(el){el.classList.add('is-in')})}
 /* project filter */
 var fl=d.querySelector('.ss-filter');
 if(fl){var sheets=[].slice.call(d.querySelectorAll('.ss-sheet')),yrs=[].slice.call(d.querySelectorAll('[data-year]')),ct=d.getElementById('ss-count');

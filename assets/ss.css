@@ -295,9 +295,9 @@ body.ss-solid #masthead .ast-mobile-menu-buttons .menu-toggle svg{fill:#fff}
 .ss-lb .x{top:14px;right:14px}.ss-lb .pv{left:14px;top:50%}.ss-lb .nx{right:14px;top:50%}
 
 /* ---------- reveal (progressive; never hides content without JS) ---------- */
-html.ss-js .ss-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-html.ss-js .ss-reveal.is-in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html.ss-js .ss-reveal{opacity:1;transform:none;transition:none}.ss-tile img,.ss-gallery img,.ss-post-card img{transition:none!important}}
+html.ss-js.ss-rv .ss-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.ss-js.ss-rv .ss-reveal.is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.ss-js.ss-rv .ss-reveal{opacity:1;transform:none;transition:none}.ss-tile img,.ss-gallery img,.ss-post-card img{transition:none!important}}
 
 /* ==========================================================================
    HERO SLIDESHOW — additive layer. The original hero (background photo,
